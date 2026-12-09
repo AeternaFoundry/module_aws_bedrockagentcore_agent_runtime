@@ -81,6 +81,10 @@ Optional:
         - server_protocol (optional)
     - request_header_configuration (block):
         - request_header_allowlist (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -190,6 +194,11 @@ EOT
     request_header_configuration = optional(list(object({
       request_header_allowlist = optional(set(string))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
